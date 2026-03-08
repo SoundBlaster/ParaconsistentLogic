@@ -33,6 +33,19 @@ In other words:
 - it keeps the API simple,
 - and it can later be refined toward a more formal semantics if needed.
 
+## Semantics note
+
+This package intentionally treats disjunction (`or`) as **conflict-preserving**.
+
+That means contradictory information is kept visible in the result instead of being silently collapsed away by a definite `true` operand. In particular:
+
+- `Term.disjunction(.true, .both) == .both`
+- `Term.disjunction(.both, .unknown) == .both`
+
+This is a deliberate design choice for downstream systems that want to surface conflicts to a later resolution layer instead of erasing them early during expression evaluation.
+
+If you are expecting a more traditional Belnap/Dunn-style intuition where `true` dominates in disjunction, this package currently makes a different trade-off in favor of conflict visibility, auditability, and diagnostics.
+
 ## Package contents
 
 The package currently provides:

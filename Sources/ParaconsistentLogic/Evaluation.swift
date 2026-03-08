@@ -1,4 +1,9 @@
 public extension Term {
+    /// Evaluates a disjunction using the package's conflict-preserving semantics.
+    ///
+    /// A contradictory operand (`.both`) remains visible in the result instead of
+    /// being short-circuited away by `.true`, so `disjunction(.true, .both)` evaluates
+    /// to `.both`.
     static func disjunction(_ lhs: Term, _ rhs: Term) -> Term {
         switch (lhs, rhs) {
         case (.both, _), (_, .both):
