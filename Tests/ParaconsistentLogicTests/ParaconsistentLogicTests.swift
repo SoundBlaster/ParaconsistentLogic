@@ -15,6 +15,8 @@ struct ParaconsistentLogicTests {
     func conjunctionSamples() {
         #expect(Term.conjunction(.true, .true) == .true)
         #expect(Term.conjunction(.false, .unknown) == .false)
+        #expect(Term.conjunction(.false, .both) == .false)
+        #expect(Term.conjunction(.both, .false) == .false)
         #expect(Term.conjunction(.both, .true) == .both)
         #expect(Term.conjunction(.unknown, .unknown) == .unknown)
     }
