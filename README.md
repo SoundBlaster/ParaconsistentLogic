@@ -35,16 +35,29 @@ In other words:
 
 ## Semantics note
 
-This package intentionally treats disjunction (`or`) as **conflict-preserving**.
+This package intentionally uses **asymmetric conflict handling** for `or` and `and`.
 
-That means contradictory information is kept visible in the result instead of being silently collapsed away by a definite `true` operand. In particular:
+### Disjunction (`or`)
+
+Disjunction is **conflict-preserving**.
+
+Contradictory information is kept visible in the result instead of being silently collapsed away by a definite `true` operand. In particular:
 
 - `Term.disjunction(.true, .both) == .both`
 - `Term.disjunction(.both, .unknown) == .both`
 
-This is a deliberate design choice for downstream systems that want to surface conflicts to a later resolution layer instead of erasing them early during expression evaluation.
+### Conjunction (`and`)
 
-If you are expecting a more traditional Belnap/Dunn-style intuition where `true` dominates in disjunction, this package currently makes a different trade-off in favor of conflict visibility, auditability, and diagnostics.
+Conjunction is **failure-dominant**.
+
+A definite `false` operand is treated as outcome-determining even when the other operand is contradictory. In particular:
+
+- `Term.conjunction(.false, .both) == .false`
+- `Term.conjunction(.both, .false) == .false`
+
+This asymmetry is deliberate for downstream systems that want to keep contradictory success states visible in `or`, while still treating definite failure as decisive in `and`.
+
+If you are expecting a more traditional Belnap/Dunn-style intuition with a more uniform treatment of contradiction, this package currently makes a different trade-off in favor of diagnostics, traceability, and auditability.
 
 ## Package contents
 

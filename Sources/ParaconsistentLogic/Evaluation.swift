@@ -19,6 +19,12 @@ public extension Term {
         }
     }
 
+    /// Evaluates a conjunction using the package's failure-dominant semantics.
+    ///
+    /// In contrast to `disjunction`, which preserves contradiction by letting
+    /// `.both` dominate `.true`, conjunction treats a definite `.false` operand
+    /// as outcome-determining. As a result, `conjunction(.false, .both)` and
+    /// `conjunction(.both, .false)` both evaluate to `.false`.
     static func conjunction(_ lhs: Term, _ rhs: Term) -> Term {
         switch (lhs, rhs) {
         case (.false, _), (_, .false):
