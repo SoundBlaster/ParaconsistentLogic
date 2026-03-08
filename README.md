@@ -1,6 +1,6 @@
 # ParaconsistentLogic
 
-A small Swift package for experimenting with a four-valued, paraconsistent-style logic.
+A small Swift package for experimenting with [four-valued logic](https://en.wikipedia.org/wiki/Four-valued_logic) in a paraconsistent style.
 
 ## What this is
 
@@ -58,6 +58,21 @@ A definite `false` operand is treated as outcome-determining even when the other
 This asymmetry is deliberate for downstream systems that want to keep contradictory success states visible in `or`, while still treating definite failure as decisive in `and`.
 
 If you are expecting a more traditional Belnap/Dunn-style intuition with a more uniform treatment of contradiction, this package currently makes a different trade-off in favor of diagnostics, traceability, and auditability.
+
+This package is paraconsistency-inspired, but its current connective semantics are **not** intended as a direct implementation of canonical Belnap/Dunn truth tables.
+
+### Belnap vs Current Semantics
+
+The table below highlights a few representative cases where this package makes a more diagnostic, policy-driven choice:
+
+| Case | Canonical Belnap/Dunn style | Current package |
+| --- | --- | --- |
+| `true ∨ both` | `true` | `both` |
+| `unknown ∨ both` | `true` | `both` |
+| `unknown ∧ both` | `false` | `both` |
+| `false ∧ both` | `false` | `false` |
+
+In short, canonical Belnap/Dunn connectives are defined by the logical lattice, while this package currently favors contradiction visibility in `or` and definite-failure dominance in `and`.
 
 ## Package contents
 
